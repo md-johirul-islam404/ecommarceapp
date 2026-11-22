@@ -36,6 +36,12 @@ class ApiConstants {
   static const String addCart = '/carts/add';
   static String userCart(int userId) => '/carts/user/$userId';
   static String cartById(int cartId) => '/carts/$cartId';
+  static const String authLogin = '/auth/login';
+  static const String authMe = '/auth/me';
+  static const String authRefresh = '/auth/refresh';
+  static const String users = '/users';
+
+  static const String ordersEndpoint = '/orders';
 
   //Storage Keys
   static const String authTokenKey = 'auth_token';
@@ -45,5 +51,8 @@ class ApiConstants {
   static const String cloudCartIdKey = 'cloud_cart_id';
   static const String lastCartSyncKey = 'last_cart_sync';
   static const String pendingCartSyncKey = 'pending_cart_sync';
+  static const String refreshTokenKey = 'refresh_token';
+  static const String userDataKey = 'auth_user_data';
+  static const String favoriteProductIdsKey = 'favorite_product_ids';
 
 }

@@ -1,6 +1,7 @@
 import 'package:appecommerce/core/network/dio_client.dart';
 import 'package:appecommerce/core/storage/preference_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'app.dart';
 
 Future<void> main() async {

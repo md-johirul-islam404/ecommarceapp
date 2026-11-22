@@ -1,6 +1,9 @@
 import 'package:appecommerce/core/network/dio_client.dart';
 import 'package:appecommerce/core/router/app_router.dart';
 import 'package:appecommerce/core/storage/preference_service.dart';
+import 'package:appecommerce/features/auth/data/auth_remote_datasource.dart';
+import 'package:appecommerce/features/auth/data/auth_repository.dart';
+import 'package:appecommerce/features/auth/provider/auth_provider.dart';
 import 'package:appecommerce/features/cart/data/cart_remote_datasource.dart';
 import 'package:appecommerce/features/cart/data/cart_repository.dart';
 import 'package:appecommerce/features/cart/provider/cart_provider.dart';
@@ -32,8 +35,17 @@ class MyApp extends StatelessWidget {
             ),
           ),
         ),
+        ChangeNotifierProvider(
+            create: (_) => AuthProvider(
+                authRepository: AuthRepositoryImpl(
+                    remoteDataSource: AuthRemoteDataSourceImpl(dioClient: dioClient),
+                    preferenceService: preferenceService
+                )
+            )
+        )
       ],
       child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
         title: 'Flutter Demo',
         theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
         routerConfig: AppRouter.router,
